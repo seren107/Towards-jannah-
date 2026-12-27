@@ -1,0 +1,6 @@
+{
+  "name": "Towards Jannah",
+  "description": "A serene multilingual Islamic educational platform founded on authentic, verified knowledge across English, Roman Urdu, Urdu, and Hindi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

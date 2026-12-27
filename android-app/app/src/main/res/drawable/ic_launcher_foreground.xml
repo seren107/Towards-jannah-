@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimal crescent moon -->
+    <path
+        android:fillColor="#D9C38F"
+        android:pathData="M61,28A24,24 0 1,0 79,68A19,19 0 1,1 61,28Z" />
+    <!-- Subtle star -->
+    <path
+        android:fillColor="#F4EFE4"
+        android:pathData="M71,32L72.6,35.8L76.4,37.4L72.6,39L71,42.8L69.4,39L65.6,37.4L69.4,35.8Z" />
+</vector>

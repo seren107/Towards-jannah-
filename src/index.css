@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-emerald-deep: #092d24;
+  --color-emerald-night: #061f19;
+  --color-forest: #174b3b;
+  --color-forest-soft: #1f5c49;
+  --color-gold: #c6a45b;
+  --color-gold-deep: #80642b;
+  --color-ivory: #f5f0e5;
+  --color-ivory-light: #faf7f0;
+  --color-ivory-dim: #e8e0cf;
+  --color-midnight: #243b52;
+  --color-midnight-soft: #9fc0df;
+  --color-brown-warm: #654b3c;
+  --color-brown-soft: #d9b9a6;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-arabic: "Amiri", "Traditional Arabic", "Scheherazade New", serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Amiri", serif;
+  --font-hindi: "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #f5f0e5;
+  --bg-surface: #faf7f0;
+  --bg-surface-muted: #ede6d6;
+  --text-primary: #092d24;
+  --text-secondary: #2b463d;
+  --text-muted: #52685f;
+  --accent-primary: #174b3b;
+  --accent-primary-hover: #092d24;
+  --accent-text: #faf7f5;
+  --accent-soft: #4e7366;
+  --accent-gold: #80642b;
+  --accent-midnight: #243b52;
+  --accent-brown: #654b3c;
+  --ambient-a: #dce8e0;
+  --ambient-b: #f0e3e7;
+  --border-subtle: rgba(9, 45, 36, 0.14);
+  --border-strong: rgba(9, 45, 36, 0.28);
+  --gold-hairline: rgba(198, 164, 91, 0.48);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #061f19;
+  --bg-surface: #0b2d24;
+  --bg-surface-muted: #103a2f;
+  --text-primary: #f5f0e5;
+  --text-secondary: #d7d0c0;
+  --text-muted: #a6b4ad;
+  --accent-primary: #d1b578;
+  --accent-primary-hover: #e2cb98;
+  --accent-text: #0e1421;
+  --accent-soft: #9bb2d4;
+  --accent-gold: #d1b578;
+  --accent-midnight: #9fc0df;
+  --accent-brown: #d9b9a6;
+  --ambient-a: #223557;
+  --ambient-b: #2f2a4f;
+  --border-subtle: rgba(245, 240, 229, 0.14);
+  --border-strong: rgba(245, 240, 229, 0.28);
+  --gold-hairline: rgba(198, 164, 91, 0.36);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Script-aware typography rules */
+html[lang="ur"] body {
+  font-family: var(--font-urdu);
+  line-height: 2.05;
+  letter-spacing: 0;
+}
+
+html[lang="ur"] .font-serif {
+  font-family: var(--font-urdu);
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+
+html[lang="hi"] body {
+  font-family: var(--font-hindi);
+  line-height: 1.75;
+}
+
+html[lang="hi"] .font-serif {
+  font-family: var(--font-hindi);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.arabic-text {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 2;
+}
+
+/* Subtle geometric background surface motif (very quiet, non-distracting) */
+.geometric-lattice-bg {
+  background-image: radial-gradient(
+      circle at 50% 50%,
+      rgba(198, 164, 91, 0.09) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at 0% 0%,
+      rgba(23, 75, 59, 0.045) 1px,
+      transparent 1px
+    );
+  background-size: 40px 40px;
+}
+
+.dark .geometric-lattice-bg {
+  background-image: radial-gradient(
+      circle at 50% 50%,
+      rgba(198, 164, 91, 0.08) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at 0% 0%,
+      rgba(245, 240, 229, 0.035) 1px,
+      transparent 1px
+    );
+  background-size: 40px 40px;
+}
+
+/* Optical compensation for light text in dark mode */
+.dark h1,
+.dark h2,
+.dark h3 {
+  letter-spacing: 0.005em;
+}
+
+html[lang="ur"].dark h1,
+html[lang="ur"].dark h2,
+html[lang="ur"].dark h3 {
+  letter-spacing: 0;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Ambient starlight twinkle (very gentle, disabled under reduced motion) */
+@keyframes ambientTwinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.9; }
+}
+
+.ambient-twinkle {
+  animation: ambientTwinkle 6.5s ease-in-out infinite;
+}
+
+.reduced-motion,
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Editorial balance */
+.text-balance {
+  text-wrap: balance;
+}

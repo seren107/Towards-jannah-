@@ -1,0 +1,42 @@
+name: Build Signed Android App Bundle
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Decode upload keystore
+        if: ${{ secrets.TJ_KEYSTORE_BASE64 != '' }}
+        run: |
+          echo "${{ secrets.TJ_KEYSTORE_BASE64 }}" | base64 --decode > "${{ runner.temp }}/release.jks"
+          echo "TJ_KEYSTORE_PATH=${{ runner.temp }}/release.jks" >> "$GITHUB_ENV"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Signed Release AAB
+        env:
+          TJ_KEYSTORE_PASSWORD: ${{ secrets.TJ_KEYSTORE_PASSWORD }}
+          TJ_KEY_ALIAS: ${{ secrets.TJ_KEY_ALIAS }}
+          TJ_KEY_PASSWORD: ${{ secrets.TJ_KEY_PASSWORD }}
+        run: gradle --project-dir android-app :app:bundleRelease
+
+      - name: Upload AAB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: towards-jannah-release-aab
+          path: android-app/app/build/outputs/bundle/release/*.aab

@@ -1,0 +1,48 @@
+{
+  "sourceApi": "https://api.alquran.cloud/v1",
+  "importedAt": "2026-12-27T11:29:47.432Z",
+  "reviewStatus": "under_review",
+  "note": "Imported verbatim from AlQuran Cloud API. Not independently certified as Verified until qualified scholarly review is completed.",
+  "editions": [
+    {
+      "id": "quran-uthmani",
+      "translatorOrEdition": "Quran Uthmani (Full Harakat)",
+      "language": "ar",
+      "role": "arabic",
+      "apiEditionName": "Uthmani"
+    },
+    {
+      "id": "en.sahih",
+      "translatorOrEdition": "Saheeh International",
+      "language": "en",
+      "role": "translation",
+      "apiEditionName": "Saheeh International"
+    },
+    {
+      "id": "en.pickthall",
+      "translatorOrEdition": "Mohammed Marmaduke William Pickthall",
+      "language": "en",
+      "role": "translation",
+      "apiEditionName": "Mohammed Marmaduke William Pickthall"
+    },
+    {
+      "id": "ur.jalandhry",
+      "translatorOrEdition": "Fateh Muhammad Jalandhry",
+      "language": "ur",
+      "role": "translation",
+      "apiEditionName": "Fateh Muhammad Jalandhry"
+    },
+    {
+      "id": "hi.hindi",
+      "translatorOrEdition": "Suhel Farooq Khan and Saifur Rahman Nadwi",
+      "language": "hi",
+      "role": "translation",
+      "apiEditionName": "Suhel Farooq Khan and Saifur Rahman Nadwi"
+    }
+  ],
+  "totalSurahsExpected": 114,
+  "totalSurahsImported": 114,
+  "totalVersesArabic": 6236,
+  "surahsFailed": [],
+  "validationErrors": []
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e1524" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Towards Jannah" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>Towards Jannah — Multilingual Islamic Learning</title>
+    <meta
+      name="description"
+      content="Explore authentic, structured Islamic knowledge across Quran, Hadith, Sunnah, Duas, and worship in English, Roman Urdu, Urdu, and Hindi."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:site_name" content="Towards Jannah" />
+    <meta property="og:title" content="Towards Jannah — Multilingual Islamic Learning" />
+    <meta
+      property="og:description"
+      content="Explore authentic, structured Islamic knowledge across Quran, Hadith, Sunnah, Duas, and worship in English, Roman Urdu, Urdu, and Hindi."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Towards Jannah — Multilingual Islamic Learning" />
+    <meta
+      name="twitter:description"
+      content="Explore authentic, structured Islamic knowledge across Quran, Hadith, Sunnah, Duas, and worship in English, Roman Urdu, Urdu, and Hindi."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Towards Jannah",
+        "description": "A serene multilingual Islamic educational platform built for authentic, scholar-reviewed knowledge across English, Roman Urdu, Urdu, and Hindi.",
+        "inLanguage": ["en", "ur-Latn", "ur", "hi"]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var rawPref = localStorage.getItem('tj-appearance-v2');
+          var parsedPref = rawPref ? JSON.parse(rawPref) : null;
+          var savedTheme = localStorage.getItem('tj-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var useDark = false;
+          if (parsedPref && parsedPref.preference === 'dark') useDark = true;
+          else if (parsedPref && parsedPref.preference === 'light') useDark = false;
+          else if (savedTheme === 'dark') useDark = true;
+          else if (savedTheme === 'light') useDark = false;
+          else useDark = prefersDark;
+          if (useDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          if (parsedPref && parsedPref.reducedMotion) {
+            document.documentElement.classList.add('reduced-motion');
+          }
+          var savedLang = localStorage.getItem('tj-locale');
+          if (savedLang === 'ur') {
+            document.documentElement.setAttribute('dir', 'rtl');
+            document.documentElement.setAttribute('lang', 'ur');
+          } else if (savedLang === 'hi') {
+            document.documentElement.setAttribute('dir', 'ltr');
+            document.documentElement.setAttribute('lang', 'hi');
+          } else if (savedLang === 'ur-Latn') {
+            document.documentElement.setAttribute('dir', 'ltr');
+            document.documentElement.setAttribute('lang', 'ur-Latn');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
